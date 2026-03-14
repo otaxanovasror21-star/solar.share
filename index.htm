@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElektroSavdo - Premium Electricity Trading Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>Elektro<span class="gold">Savdo</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Bosh Sahifa</a></li>
+                <li><a href="#services">Xizmatlar</a></li>
+                <li><a href="#pricing">Narxlar</a></li>
+                <li><a href="#about">Biz Haqimizda</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login">Kirish</button>
+                <button class="btn-register">Ro'yxatdan O'tish</button>
+            </div>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-particles"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge"><i class="fas fa-star"></i> Premium Xizmat</span>
+                <h1>Elektr Energiyasini <span class="gold-text">Sotib Oling</span> Va Soting</h1>
+                <p>Eng zamonaviy va ishonchli platforma orqali elektr energiyasini sotib oling va sotting. Real vaqtda narxlar, tezkor to'lovlar va 24/7 qo'llab-quvvatlash.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showRegionSelector('buy')"><i class="fas fa-shopping-cart"></i> Sotib Olish</button>
+                    <button class="btn-secondary" onclick="showRegionSelector('sell')"><i class="fas fa-dollar-sign"></i> Sotish</button>
+                </div>
+
+                <!-- Region Selector Modal -->
+                <div class="region-modal" id="regionModal">
+                    <div class="region-modal-content">
+                        <span class="region-close" onclick="closeRegionSelector()">&times;</span>
+                        <h3>Viloyatni Tanlang</h3>
+                        <p>Sizning viloyatingiz bo'yicha elektr narxlarini ko'ring</p>
+                        <div class="region-search">
+                            <input type="text" id="regionSearch" placeholder="Viloyatni qidiring..." onkeyup="searchRegions()">
+                        </div>
+                        <div class="region-list" id="regionList">
+                            <!-- Regions will be populated by JavaScript -->
+                        </div>
+                        <input type="hidden" id="selectedAction" value="">
+                    </div>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">15,000+</span>
+                        <span class="stat-label">Foydalanuvchilar</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">50M+</span>
+                        <span class="stat-label">kWh Savdo</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Ishonchlilik</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="energy-card">
+                    <div class="card-glow"></div>
+                    <div class="card-header">
+                        <i class="fas fa-bolt card-icon"></i>
+                        <span>Hozirgi Narx</span>
+                    </div>
+                    <div class="card-price">1 kWh = 450 so'm</div>
+                    <div class="card-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+2.5%</span>
+                    </div>
+                    <div class="card-chart">
+                        <div class="chart-bar" style="height: 40%"></div>
+                        <div class="chart-bar" style="height: 55%"></div>
+                        <div class="chart-bar" style="height: 45%"></div>
+                        <div class="chart-bar" style="height: 70%"></div>
+                        <div class="chart-bar" style="height: 60%"></div>
+                        <div class="chart-bar" style="height: 85%"></div>
+                        <div class="chart-bar" style="height: 75%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Xizmatlarimiz</span>
+                <h2>Bizning <span class="gold-text">Premium</span> Xizmatlar</h2>
+                <p>Sizga eng yaxshi tajriba va xizmatni taqdim etish uchun barcha imkoniyatlar</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>Elektr Sotib Olish</h3>
+                    <p>Onlayn tarzda elektr energiyasini sotib oling. Tezkor to'lov va darhol faollashtirish.</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Elektr Sotish</h3>
+                    <p>Ortga qolgan elektr energiyasini sotib, daromad oling. Adolatli narxlar va tezkor to'lovlar.</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-area"></i>
+                    </div>
+                    <h3>Real Vaqtda Narxlar</h3>
+                    <p>Dunyo bo'ylab elektr narxlari real vaqtda. Statistika va tahlillar.</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Xavfsiz To'lovlar</h3>
+                    <p>SSL himoyasi va ko'p bosqichli autentifikatsiya bilan xavfsiz tranzaksiyalar.</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Qo'llab-quvvatlash</h3>
+                    <p>Har qanday savol yoki muammolar bo'yicha professional qo'llab-quvvatlash.</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobil Ilova</h3>
+                    <p>iOS va Android ilovalari orqali hohlagan joydan boshqaring.</p>
+                    <a href="#" class="service-link">Batafsil <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">Narxlar</span>
+                <h2>Oddiy va <span class="gold-text">Premium</span> Rejalar</h2>
+                <p>Eng mos tarifni tanlang va premium imtiyozlardan foydalaning</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Basic</h3>
+                        <div class="price">
+                            <span class="currency">so'm</span>
+                            <span class="amount">0</span>
+                            <span class="period">/oy</span>
+                        </div>
+                        <p>Boshlang'ich foydalanuvchilar uchun</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Asosiy funksiyalar</li>
+                        <li><i class="fas fa-check"></i> Kunlik 10 kWh</li>
+                        <li><i class="fas fa-check"></i> Email qo'llab-quvvatlash</li>
+                        <li><i class="fas fa-check"></i> Oddiy hisobotlar</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Real vaqtda tahlil</li>
+                        <li class="disabled"><i class="fas fa-times"></i> Prioritet qo'llab-quvvatlash</li>
+                    </ul>
+                    <button class="btn-pricing">Tanlash</button>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="featured-badge">Eng Ommabop</div>
+                    <div class="pricing-header">
+                        <h3>Premium</h3>
+                        <div class="price">
+                            <span class="currency">so'm</span>
+                            <span class="amount">299,000</span>
+                            <span class="period">/oy</span>
+                        </div>
+                        <p>Professional foydalanuvchilar uchun</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Barcha funksiyalar</li>
+                        <li><i class="fas fa-check"></i> Kunlik 100 kWh</li>
+                        <li><i class="fas fa-check"></i> 24/7 Telefon qo'llab-quvvatlash</li>
+                        <li><i class="fas fa-check"></i> Kengaytirilgan hisobotlar</li>
+                        <li><i class="fas fa-check"></i> Real vaqtda tahlil</li>
+                        <li><i class="fas fa-check"></i> Prioritet qo'llab-quvvatlash</li>
+                    </ul>
+                    <button class="btn-pricing-primary">Tanlash</button>
+                </div>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Business</h3>
+                        <div class="price">
+                            <span class="currency">so'm</span>
+                            <span class="amount">799,000</span>
+                            <span class="period">/oy</span>
+                        </div>
+                        <p>Katta korxonalar uchun</p>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Cheksiz kWh</li>
+                        <li><i class="fas fa-check"></i> Shaxsiy menejer</li>
+                        <li><i class="fas fa-check"></i> Maxsus narxlar</li>
+                        <li><i class="fas fa-check"></i> API integratsiya</li>
+                        <li><i class="fas fa-check"></i> Real vaqtda tahlil</li>
+                        <li><i class="fas fa-check"></i> Prioritet qo'llab-quvvatlash</li>
+                    </ul>
+                    <button class="btn-pricing">Tanlash</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-tag">Biz Haqimizda</span>
+                    <h2>Energiyangizni <span class="gold-text">Boshqaring</span></h2>
+                    <p>Biz 2020-yildan buyon O'zbekistonda elektr energiyasini sotish va sotib olish xizmatlarini taqdim qilmoqdamiz. Minglab mijozlarimizga ishonchli va samarali xizmat ko'rsatibmiz.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <h4>5+ Yillik Tajriba</h4>
+                                <p>So'nggi 5 yilda ko'plab muvaffaqiyatlar</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <h4>15,000+ Mijozlar</h4>
+                                <p>Ishonchli va sodiq foydalanuvchilar</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-handshake"></i>
+                            <div>
+                                <h4>100+ Hamkorlar</h4>
+                                <p>Yetakchi energo kompaniyalar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-image">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="about-decoration"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <span class="section-tag">Aloqa</span>
+                    <h2>Biz bilan <span class="gold-text">Bog'laning</span></h2>
+                    <p>Har qanday savollar yoki takliflar bo'yicha biz bilan bog'laning. Sizga tezkor javob beramiz.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h4>Manzil</h4>
+                                <p>Toshkent shahri, Chilonzor tumani, Mustaqillik ko'cha 45</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <h4>Telefon</h4>
+                                <p>+998 90 123-45-67</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p>info@elektrosavdo.uz</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <input type="text" placeholder="Ismingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email manzilingiz" required>
+                        </div>
+                        <div class="form-group">
+                            <select>
+                                <option>Mavzu tanlang</option>
+                                <option>Savdo bo'yicha</option>
+                                <option>Texnik yordam</option>
+                                <option>Boshqa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Xabaringiz" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Yuborish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-bolt"></i>
+                        <span>Elektro<span class="gold">Savdo</span></span>
+                    </div>
+                    <p>Eng zamonaviy va ishonchli platforma orqali elektr energiyasini sotib oling va sotting.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Tezkor Havolalar</h4>
+                    <ul>
+                        <li><a href="#home">Bosh Sahifa</a></li>
+                        <li><a href="#services">Xizmatlar</a></li>
+                        <li><a href="#pricing">Narxlar</a></li>
+                        <li><a href="#about">Biz Haqimizda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Xizmatlar</h4>
+                    <ul>
+                        <li><a href="#">Elektr Sotib Olish</a></li>
+                        <li><a href="#">Elektr Sotish</a></li>
+                        <li><a href="#">Hisobingiz</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h4>Yangiliklar</h4>
+                    <p>Eng so'nggi yangiliklar va takliflar haqida xabardor bo'ling.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email manzilingiz">
+                        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ElektroSavdo. Barcha huquqlar himoyalangan.</p>
+                <div class="footer-payments">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-uzcard"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="java.js"></script>
+</body>
+</html>
